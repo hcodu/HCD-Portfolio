@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal Processing Missions - Harry Cohen-Dumani</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" type="text/css" href="../css/style.css">
+  <link rel="stylesheet" type="text/css" href="../css/nav.css">
+  <link rel="stylesheet" href="../seprate-exp.css">
+  <link rel="stylesheet" href="../scroll_progress/scroll_progress.css">
+
+  <link rel="icon" type="image/x-icon" href="../header/HCD_logo.png">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .top-page-title,
+    .skill {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    p, li, .figure-text {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h2{
+      font-size: 2.5em;
+      margin-top: 28px;
+      margin-bottom: 20px;
+    }
+    h3{
+      margin-top: 16px;
+    }
+    ul {
+      padding-left: 25px;
+    }
+    ol {
+      padding-left: 25px;
+    }
+    li{
+      margin-bottom: 10px;
+    }
+    .project-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    .steps-image{
+      max-width: 100%;
+      height: auto;
+      box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .project-description img {
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .project-description div img {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .project-description {
+      max-width: 1200px;
+      margin-top: 20px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 100px;
+      padding-right: 100px;
+      text-align: left;
+    }
+    .project-description p,
+    .project-description ul,
+    .project-description ol {
+      margin-left: 50px;
+    }
+    .project-description h3 {
+      margin-left: 30px;
+    }
+    .mission-tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8em;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #2abced;
+      border: 1px solid #2abced;
+      border-radius: 20px;
+      padding: 3px 12px;
+      margin-top: 10px;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .skill {
+      background-color: #f3f3f3;
+      padding: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      color: #333;
+    }
+    .skill:hover {
+      background-color: #ddd;
+    }
+    code {
+      background-color: #222;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9em;
+    }
+    iframe{
+      box-shadow: rgba(42, 188, 237, 0.4) 0px 5px, rgba(42, 188, 237, 0.3) 0px 10px, rgba(42, 188, 237, 0.2) 0px 15px, rgba(42, 188, 237, 0.1) 0px 20px, rgba(42, 188, 237, 0.05) 0px 25px;
+      margin-bottom: 15px;
+    }
+    @media (max-width: 768px) {
+      .top-page-title{
+        font-size: 1.6em;
+      }
+      h2{
+        font-size: 1.5em;
+      }
+      .project-description {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .project-description p,
+      .project-description ul,
+      .project-description ol {
+        margin-left: 0;
+      }
+      .project-description h3 {
+        margin-left: 0;
+      }
+      .project-description img {
+        max-width: 100% !important;
+        height: auto !important;
+        width: auto !important;
+      }
+      .project-description div[style*="flex"] {
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+      .project-description div[style*="flex"] > div[style*="flex: 0 0"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+      }
+      .project-container > div[style*="flex"] img {
+        width: 80vw !important;
+        height: auto !important;
+        max-height: 250px !important;
+        object-fit: cover;
+      }
+      iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Progress Bar for Scrolling -->
+  <div class="progress-container">
+    <div class="progress-bar" id="myBar"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="hamburger-icon">
+      <a href="../index.html#home">
+        <img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="nav-logo" loading="lazy">
+      </a>
+      <div class="menu-icon" onclick="toggleMenu()">
+        <span class="line line1"></span>
+        <span class="line line2"></span>
+      </div>
+    </div>
+    <div class="mobile-menu hidden">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <ul class="desktop-menu">
+      <a href="../index.html#home"><li><img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="nav-logo" loading="lazy"></li></a>
+      <a href="../index.html#home"><li>Home</li></a>
+      <a href="../index.html#experience"><li>Experience</li></a>
+      <a href="../index.html#projects"><li>Projects</li></a>
+      <a href="../index.html#contact"><li>Contact</li></a>
+    </ul>
+  </nav>
+
+  <!-- Project Section -->
+  <section class="projects-section">
+    <div class="project-container">
+      <header class="section-header" style="padding-top: 50px;">
+        <h1 class="top-page-title">Signal Processing Missions</h1>
+      </header>
+
+      <div style="display: flex; justify-content: center; gap: 20px; align-items: center; margin: 0 0 15px 0; flex-wrap: wrap;">
+        <!-- PLACEHOLDER: Add hero image here -->
+      </div>
+
+      <div class="project-description">
+        <h2>Overview</h2>
+        <p>
+          <strong>ENEE222: Signals and Systems Theory</strong> at the University of Maryland pairs its theory with a series of hands-on MATLAB labs, each framed as a real-world scenario that has to be solved with digital signal processing. Every lab handed over raw signal data and a mission: compress it, decode it, clean it, or reshape it. Below are five of my favorite missions from the back half of the course, spanning transform-domain compression, amplitude modulation, DTMF decoding, terrain synthesis, and FIR filter design.
+        </p>
+        <p>
+          All work was done in MATLAB, leaning heavily on the DFT/FFT, convolution, spectrograms, and the <code>filterDesigner</code> toolbox. Each mission below is one lab from the course.
+        </p>
+
+        <!-- Mission 1 -->
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 40px 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Compressing a Heartbeat</h2>
+            <span class="mission-tag">Transform-Domain Compression</span>
+            <p>
+              A next-generation implantable heart monitor needs to record an electrocardiogram (EKG), compress it enough to transmit wirelessly out of the body, and still preserve the three diagnostic pulse components that characterize a heartbeat: the large positive spike, the large negative spike, and the small positive spike that follows.
+            </p>
+            <p>
+              I wrote a <code>CAPPROX</code> function that transforms the EKG into a sparse basis, keeps only the <em>N</em> largest coefficients, and reconstructs the signal. The key challenge was that <em>N</em> could not be hard-coded &mdash; the function progressively lowers the number of retained coefficients until the reconstruction error crosses a fixed tolerance (<code>EBAR</code>), guaranteeing all three pulses survive on any input heartbeat. The routine runs in roughly 0.06&ndash;0.09 seconds, comfortably fast enough for real-time heart-rate monitoring.
+            </p>
+            <ul>
+              <li>Adaptive compression factor driven by a fixed error tolerance rather than a fixed length</li>
+              <li>Preserves the three critical pulse components required for diagnosis</li>
+              <li>Sub-tenth-of-a-second runtime suitable for an embedded monitor</li>
+            </ul>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <img src="lab8.png" alt="EKG heartbeat compression" style="width: 100%; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+          </div>
+        </div>
+
+        <!-- Mission 2 -->
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 40px 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Decoding an Alien Transmission</h2>
+            <span class="mission-tag">Amplitude Modulation &amp; the DFT</span>
+            <p>
+              A denoised signal &mdash; supposedly captured by SETI &mdash; arrives with audible content hidden inside it. The DFT reveals two symmetric peaks far from baseband: a tell-tale sign of amplitude modulation. Was this an alien broadcast using AM to reach us?
+            </p>
+            <p>
+              Using the location of the distinct peaks in the spectrum, I recovered the carrier frequency, then demodulated by multiplying the AM signal by a cosine at that carrier and isolating the baseband components. After forcing the recovered signal purely real and zeroing everything but the baseband, the audio played back cleanly through <code>soundsc</code>. The verdict: a clip of recognizable English speech &mdash; far more likely an ordinary terrestrial AM broadcast than a message from across the galaxy.
+            </p>
+            <ul>
+              <li>Located the carrier frequency directly from the DFT peaks</li>
+              <li>Demodulated in the time domain and isolated baseband audio</li>
+              <li>2&times;2 subplot grid comparing time and frequency domains before and after demodulation</li>
+            </ul>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <img src="lab9.png" alt="AM demodulation of SETI signal" style="width: 100%; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+          </div>
+        </div>
+
+        <!-- Mission 3 -->
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 40px 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Cracking the Wiretap</h2>
+            <span class="mission-tag">DTMF Decoding</span>
+            <p>
+              Working as an information-security analyst on an embezzlement case, I intercepted an audio transmission that a criminal ring was using to coordinate money drop-offs across US cities. The audio was a sequence of touch-tone (DTMF) keypresses, and each key spelled out letters like an old-fashioned phone keypad.
+            </p>
+            <p>
+              Because a DFT of the entire recording smears every tone together, I segmented the audio into individual keypresses and ran the DFT on each segment separately. For every tone I identified the dominant row and column frequencies against the standard DTMF frequency tables, mapped them back to a key, and reassembled the string. Decoding the letters revealed the target cities: <strong>Orlando, Miami, and Boston</strong>.
+            </p>
+            <ul>
+              <li>Segmented the signal into individual tones before transforming &mdash; essential for recovering keys</li>
+              <li>Matched row/column frequency pairs to the DTMF keypad</li>
+              <li>Reconstructed the hidden message from the decoded keystring</li>
+            </ul>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <img src="lab10.png" alt="DTMF dial tone decoding" style="width: 100%; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+          </div>
+        </div>
+
+        <!-- Mission 4 -->
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 40px 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Sculpting Digital Terrain</h2>
+            <span class="mission-tag">2D Signals &amp; Surface Synthesis</span>
+            <p>
+              An engineering firm analyzing remote-sensing data needed synthetic landscape features added to a real terrain map so geologists could model erosion and watershed behavior. The task was to insert six parabolic dome structures &mdash; three raised hills and three sunken depressions &mdash; each at a specified absolute coordinate and height.
+            </p>
+            <p>
+              I built a reusable base dome from a parabola of the form <code>1 - ((x-h)^2 + (y-k)^2)/r^2</code>, clamped to a 10-sample radius, then wrapped it in an anonymous function that could shift the center and scale the height on demand. Looping over the six targets, positive features were clamped to rise above the terrain and negative features clamped to carve into it, all rendered as flat-shaded 3D surfaces before and after modification.
+            </p>
+            <ul>
+              <li>Parametric parabolic dome with adjustable center, radius, and height</li>
+              <li>Anonymous function for clean, repeatable placement of every feature</li>
+              <li>Rendered as flat-shaded <code>surf</code> plots comparing original vs. modified terrain</li>
+            </ul>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <img src="lab11.png" alt="Terrain surface synthesis with domes" style="width: 100%; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+          </div>
+        </div>
+
+        <!-- Mission 5 -->
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 40px 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Rescuing a Studio Recording</h2>
+            <span class="mission-tag">FIR Filter Design</span>
+            <p>
+              As the audio engineer for a startup record label, I had a recording from a high-profile EDM client that was ruined by significant noise during the session. Losing the client was on the line &mdash; the track had to be denoised without destroying the music.
+            </p>
+            <p>
+              Using MATLAB's <code>filterDesigner</code>, I designed an 85th-order equiripple FIR filter (86 coefficients) with a 0.05 normalized transition bandwidth and better than &minus;60 dB stopband attenuation. I exported the coefficients, convolved them with the noisy audio to filter it, and confirmed the result with a 1024-point spectrogram &mdash; the noise band was gone while the music remained intact.
+            </p>
+            <ul>
+              <li>85th-order equiripple FIR filter designed to a strict &minus;60 dB stopband spec</li>
+              <li>Filtered via convolution of the exported coefficients with the audio</li>
+              <li>Verified the cleanup with a 1024-segment spectrogram of the denoised track</li>
+            </ul>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <img src="lab12.png" alt="FIR filter denoising spectrogram" style="width: 100%; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+          </div>
+        </div>
+
+        <h2>Takeaways</h2>
+        <p>
+          Across these five missions, the same handful of tools &mdash; the DFT, convolution, spectrograms, and filter design &mdash; kept reappearing in completely different disguises: medical compression, radio demodulation, forensic decoding, terrain modeling, and audio restoration. ENEE222 turned abstract signals-and-systems theory into tangible, story-driven engineering problems, and these labs are where the math finally clicked into intuition.
+        </p>
+
+        <!-- Skills Links -->
+        <div class="skills">
+          <a href="https://github.com/hcodu" target="_blank" rel="noopener noreferrer" class="skill">
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="../index.html#contact" class="skill">
+            <i class="fas fa-envelope"></i>
+            <span>Contact Me</span>
+          </a>
+          <a href="../index.html#projects" class="skill">
+            <i class="fas fa-home"></i>
+            <span>Return Home</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <a href="../index.html#home">
+        <img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="footer-logo" loading="lazy">
+      </a>
+      <div class="footer-links">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p>&copy; 2026 Harry Cohen-Dumani</p>
+      <div style="padding-bottom: 20px;"></div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../scroll_progress/scroll_progress.js"></script>
+</body>
+</html>
