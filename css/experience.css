@@ -139,17 +139,25 @@ object-fit: contain; /*this line is used to make the image fit the container*/
 }
 
 #projects-section-inner {
-  overflow-x: clip;
-  overflow-y: visible;
+  overflow: visible !important;
+  position: static;
 }
 
 #projects-container {
   max-width: none;
   justify-content: center;
-  overflow-x: clip;
-  overflow-y: visible;
-  flex-wrap: nowrap;
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 15px;
   scrollbar-width: none;
+}
+
+#projects-container .experience-card {
+  flex: 0 0 calc(20% - 12px) !important;
+  width: calc(20% - 12px) !important;
 }
 
 #projects-container .experience-image {
@@ -334,5 +342,6 @@ object-fit: contain; /*this line is used to make the image fit the container*/
     overflow-x: auto;
     overflow-y: visible;
     justify-content: flex-start;
+    flex-wrap: nowrap;
   }
 }

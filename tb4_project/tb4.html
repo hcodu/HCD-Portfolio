@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurtleBot4 Autonomous Maze Navigation - Harry Cohen-Dumani</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" type="text/css" href="../css/style.css">
+  <link rel="stylesheet" type="text/css" href="../css/nav.css">
+  <link rel="stylesheet" href="../seprate-exp.css">
+  <link rel="stylesheet" href="../scroll_progress/scroll_progress.css">
+
+  <link rel="icon" type="image/x-icon" href="../header/HCD_logo.png">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .top-page-title,
+    .skill {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    p, li, .figure-text {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h2{
+      font-size: 2.5em;
+      margin-top: 28px;
+      margin-bottom: 20px;
+    }
+    h3{
+      margin-top: 16px;
+    }
+    ul {
+      padding-left: 25px;
+    }
+    ol {
+      padding-left: 25px;
+    }
+    li{
+      margin-bottom: 10px;
+    }
+    .project-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    .steps-image{
+      max-width: 100%;
+      height: auto;
+      box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .project-description img {
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .project-description div img {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .project-description {
+      max-width: 1200px;
+      margin-top: 20px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 100px;
+      padding-right: 100px;
+      text-align: left;
+    }
+    .project-description p,
+    .project-description ul,
+    .project-description ol {
+      margin-left: 50px;
+    }
+    .project-description h3 {
+      margin-left: 30px;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .skill {
+      background-color: #f3f3f3;
+      padding: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      color: #333;
+    }
+    .skill:hover {
+      background-color: #ddd;
+    }
+    code {
+      background-color: #222;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9em;
+    }
+    iframe{
+      box-shadow: rgba(42, 188, 237, 0.4) 0px 5px, rgba(42, 188, 237, 0.3) 0px 10px, rgba(42, 188, 237, 0.2) 0px 15px, rgba(42, 188, 237, 0.1) 0px 20px, rgba(42, 188, 237, 0.05) 0px 25px;
+      margin-bottom: 15px;
+    }
+    @media (max-width: 768px) {
+      .top-page-title{
+        font-size: 1.6em;
+      }
+      h2{
+        font-size: 1.5em;
+      }
+      .project-description {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .project-description p,
+      .project-description ul,
+      .project-description ol {
+        margin-left: 0;
+      }
+      .project-description h3 {
+        margin-left: 0;
+      }
+      .project-description img {
+        max-width: 100% !important;
+        height: auto !important;
+        width: auto !important;
+      }
+      .project-description div[style*="flex"] {
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+      .project-description div[style*="flex"] > div[style*="flex: 0 0"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+      }
+      .project-container > div[style*="flex"] img {
+        width: 80vw !important;
+        height: auto !important;
+        max-height: 250px !important;
+        object-fit: cover;
+      }
+      iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Progress Bar for Scrolling -->
+  <div class="progress-container">
+    <div class="progress-bar" id="myBar"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="hamburger-icon">
+      <a href="../index.html#home">
+        <img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="nav-logo" loading="lazy">
+      </a>
+      <div class="menu-icon" onclick="toggleMenu()">
+        <span class="line line1"></span>
+        <span class="line line2"></span>
+      </div>
+    </div>
+    <div class="mobile-menu hidden">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <ul class="desktop-menu">
+      <a href="../index.html#home"><li><img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="nav-logo" loading="lazy"></li></a>
+      <a href="../index.html#home"><li>Home</li></a>
+      <a href="../index.html#experience"><li>Experience</li></a>
+      <a href="../index.html#projects"><li>Projects</li></a>
+      <a href="../index.html#contact"><li>Contact</li></a>
+    </ul>
+  </nav>
+
+  <!-- Project Section -->
+  <section class="projects-section">
+    <div class="project-container">
+      <header class="section-header" style="padding-top: 50px;">
+        <h1 class="top-page-title">TurtleBot4 Autonomous Maze Navigation</h1>
+      </header>
+
+      <div style="display: flex; justify-content: center; gap: 20px; align-items: center; margin: 0 0 30px 0; flex-wrap: wrap;">
+        <img src="images.jpg" alt="TurtleBot4" style="max-height: 300px; width: auto; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+        <!-- PLACEHOLDER: Add another hero image here -->
+        <!-- <img src="PLACEHOLDER.png" alt="TurtleBot4 Maze" style="width: 300px; height: 300px; object-fit: cover; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;"> -->
+      </div>
+
+      <div class="project-description">
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Project Overview</h2>
+            <p>
+              For ENAE450: Robotics Programming at the University of Maryland, my team designed and implemented autonomous maze navigation on a TurtleBot4. The competition had two parts: navigating a known, pre-mapped maze using a saved SLAM map with Nav2, and autonomously exploring and escaping an unknown maze in real time using frontier-based exploration. Both approaches combined SLAM, the Nav2 stack, and custom ROS2 controller nodes.
+            </p>
+
+            <h2>Hardware</h2>
+            <p>
+              The TurtleBot4 is built on an iRobot Create3 base with a Raspberry Pi 4 running ROS2 Humble. Its sensor suite includes a 2D LiDAR scanner, IMU, and wheel encoders. The LiDAR was the primary sensor for both obstacle detection and map generation. All ROS2 communication between the development laptop and the robot was handled over WiFi.
+            </p>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <iframe
+              width="100%"
+              style="aspect-ratio: 16/9; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;"
+              src="https://www.youtube.com/embed/1cvjPAqv5To"
+              title="TurtleBot4 Maze Navigation Demo"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 40px 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Part 1: Pre-Mapped Maze Race</h2>
+            <p>
+              For the known environment, the approach was straightforward:
+            </p>
+            <ol>
+              <li>Run SLAM while manually driving through the maze with TeleOp, verifying the LiDAR map in RViz2</li>
+              <li>Save the generated map using <code>map_server_cli</code></li>
+              <li>Launch the Nav2 stack with localization using the saved map</li>
+              <li>Set a Nav2 goal pose at the maze exit and let the planner handle navigation</li>
+            </ol>
+            <p>
+              The SLAM node, Nav2 stack, and RViz2 were all launched with a single launch file (<code>full_pt1.launch.py</code>).
+            </p>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <img src="odom_on_map_pt1 (1).png" alt="Part 1 Pre-mapped Maze with Odometry" style="width: 100%; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 40px 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Part 2: Unknown Maze Exploration</h2>
+            <p>
+              For the novel environment, we developed a frontier-based exploration algorithm that autonomously navigated the robot through an unmapped maze:
+            </p>
+            <ol>
+              <li>The SLAM toolbox builds a live <code>OccupancyGrid</code> where open cells are 0, walls are 100, and undiscovered areas are -1</li>
+              <li>The robot's position from <code>/odom</code> is translated to a grid coordinate</li>
+              <li>BFS finds the nearest frontier cell (a discovered cell bordering an unknown cell)</li>
+              <li>The frontier position is converted back to world coordinates and sent as a Nav2 goal</li>
+              <li>After each goal is reached, the node computes an openness score of the surrounding area</li>
+              <li>If the score exceeds a threshold (indicating open space outside the maze), the robot does a 180 and the run terminates; otherwise it loops back to find the next frontier</li>
+            </ol>
+
+            <h3>Key Functions</h3>
+            <ul>
+              <li><code>find_nearest_frontier()</code> &mdash; BFS from the robot's position to the nearest discovered cell bordering an unknown area</li>
+              <li><code>compute_open_space_score()</code> &mdash; BFS-based flood fill counting reachable open cells within a radius; low score = corridor, high score = open area (maze exit)</li>
+              <li><code>world_to_grid()</code> / <code>grid_to_world()</code> &mdash; Coordinate transforms between world frame and OccupancyGrid indices</li>
+              <li><code>timer_callback()</code> &mdash; Main loop: initial 360-degree spin for SLAM initialization, then frontier-navigate-score loop until maze exit detected</li>
+            </ul>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <img src="odom_on_map_pt2 (1).png" alt="Part 2 SLAM Map with Odometry" style="width: 100%; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+          </div>
+        </div>
+
+        <h2>Results</h2>
+        <ul>
+          <li>Part 1: Successfully navigated the pre-mapped maze from entrance to exit using SLAM localization and Nav2 path planning</li>
+          <li>Part 2: Frontier-based exploration algorithm autonomously navigated and escaped the unknown maze, detecting the exit via open-space scoring</li>
+          <li>Both parts used custom launch files to bring up the full SLAM + Nav2 + controller stack with a single command</li>
+        </ul>
+
+        <!-- Skills Links -->
+        <div class="skills">
+          <a href="https://github.com/hcodu" target="_blank" rel="noopener noreferrer" class="skill">
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="../index.html#contact" class="skill">
+            <i class="fas fa-envelope"></i>
+            <span>Contact Me</span>
+          </a>
+          <a href="../index.html#projects" class="skill">
+            <i class="fas fa-home"></i>
+            <span>Return Home</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <a href="../index.html#home">
+        <img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="footer-logo" loading="lazy">
+      </a>
+      <div class="footer-links">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p>&copy; 2026 Harry Cohen-Dumani</p>
+      <div style="padding-bottom: 20px;"></div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../scroll_progress/scroll_progress.js"></script>
+</body>
+</html>
