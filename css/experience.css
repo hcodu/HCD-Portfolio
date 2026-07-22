@@ -106,6 +106,15 @@
 
 }
 
+.experience-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+.experience-card:hover .card-btn {
+  background: #525252;
+}
+
 .experience-image {
   position: relative; /*this line is used to position the discount tag and the button*/
   width: 100%;
