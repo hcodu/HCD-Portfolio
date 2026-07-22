@@ -135,13 +135,45 @@
     }
     @media (max-width: 768px) {
       .top-page-title{
-        font-size: 2em;
+        font-size: 1.6em;
       }
       h2{
-        font-size: 2em;
+        font-size: 1.5em;
+      }
+      .project-description {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .project-description p,
+      .project-description ul {
+        margin-left: 0;
+      }
+      .project-description h3 {
+        margin-left: 0;
+      }
+      .project-description img {
+        max-width: 100% !important;
+        height: auto !important;
+        width: auto !important;
+      }
+      .project-description div[style*="flex"] {
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+      .project-container > div[style*="flex"] img {
+        width: 80vw !important;
+        height: auto !important;
+        max-height: 250px !important;
+        object-fit: cover;
+      }
+      table {
+        font-size: 0.8em;
+      }
+      th, td {
+        padding: 5px 8px;
       }
       iframe {
-        width: 115%;
+        width: 100%;
         height: auto;
         aspect-ratio: 16/9;
       }
