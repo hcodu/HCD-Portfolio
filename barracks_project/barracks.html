@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barracks LED Sign - Harry Cohen-Dumani</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" type="text/css" href="../css/style.css">
+  <link rel="stylesheet" type="text/css" href="../css/nav.css">
+  <link rel="stylesheet" href="../seprate-exp.css">
+  <link rel="stylesheet" href="../scroll_progress/scroll_progress.css">
+
+  <link rel="icon" type="image/x-icon" href="../header/HCD_logo.png">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .top-page-title,
+    .skill {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    p, li, .figure-text {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h2{
+      font-size: 2.5em;
+      margin-top: 28px;
+      margin-bottom: 20px;
+    }
+    h3{
+      margin-top: 16px;
+    }
+    ul {
+      padding-left: 25px;
+    }
+    li{
+      margin-bottom: 10px;
+    }
+    .project-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    .project-description img {
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .project-description div img {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .project-description {
+      max-width: 1200px;
+      margin-top: 20px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 100px;
+      padding-right: 100px;
+      text-align: left;
+    }
+    .project-description p,
+    .project-description ul {
+      margin-left: 50px;
+    }
+    .project-description h3 {
+      margin-left: 30px;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .skill {
+      background-color: #f3f3f3;
+      padding: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      color: #333;
+    }
+    .skill:hover {
+      background-color: #ddd;
+    }
+    code {
+      background-color: #222;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      margin-bottom: 20px;
+      font-size: 0.95em;
+    }
+    th, td {
+      border: 1px solid #444;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #222;
+      color: #F5F5F7;
+    }
+    tr:nth-child(even) {
+      background-color: #1a1a1a;
+    }
+    iframe{
+      box-shadow: rgba(42, 188, 237, 0.4) 0px 5px, rgba(42, 188, 237, 0.3) 0px 10px, rgba(42, 188, 237, 0.2) 0px 15px, rgba(42, 188, 237, 0.1) 0px 20px, rgba(42, 188, 237, 0.05) 0px 25px;
+      margin-bottom: 15px;
+    }
+    @media (max-width: 768px) {
+      .top-page-title{
+        font-size: 1.6em;
+      }
+      h2{
+        font-size: 1.5em;
+      }
+      .project-description {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .project-description p,
+      .project-description ul {
+        margin-left: 0;
+      }
+      .project-description h3 {
+        margin-left: 0;
+      }
+      .project-description img {
+        max-width: 100% !important;
+        height: auto !important;
+        width: auto !important;
+      }
+      .project-description div[style*="flex"] {
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+      .project-description div[style*="flex"] > div[style*="flex: 0 0"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+      }
+      .project-container > div[style*="flex"] img {
+        width: 80vw !important;
+        height: auto !important;
+        max-height: 250px !important;
+        object-fit: cover;
+      }
+      table {
+        font-size: 0.8em;
+      }
+      th, td {
+        padding: 5px 8px;
+      }
+      iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Progress Bar for Scrolling -->
+  <div class="progress-container">
+    <div class="progress-bar" id="myBar"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="hamburger-icon">
+      <a href="../index.html#home">
+        <img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="nav-logo" loading="lazy">
+      </a>
+      <div class="menu-icon" onclick="toggleMenu()">
+        <span class="line line1"></span>
+        <span class="line line2"></span>
+      </div>
+    </div>
+    <div class="mobile-menu hidden">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <ul class="desktop-menu">
+      <a href="../index.html#home"><li><img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="nav-logo" loading="lazy"></li></a>
+      <a href="../index.html#home"><li>Home</li></a>
+      <a href="../index.html#experience"><li>Experience</li></a>
+      <a href="../index.html#projects"><li>Projects</li></a>
+      <a href="../index.html#contact"><li>Contact</li></a>
+    </ul>
+  </nav>
+
+  <!-- Project Section -->
+  <section class="projects-section">
+    <div class="project-container">
+      <header class="section-header" style="padding-top: 50px;">
+        <h1 class="top-page-title">Barracks LED Sign</h1>
+      </header>
+
+      <div style="display: flex; justify-content: center; gap: 20px; align-items: center; margin: 0 0 30px 0; flex-wrap: wrap;">
+        <img src="sign.jpeg" alt="Barracks LED Sign" style="max-height: 300px; width: auto; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+        <!-- PLACEHOLDER: Add another hero image here -->
+      </div>
+
+      <div class="project-description">
+        <h2>Project Overview</h2>
+        <p>
+          A large multi-letter LED sign spelling "BARRACKS" with 498 individually addressable WS2812B LEDs, 14 built-in animation effects, and WiFi HTTP control. I designed every letter in Fusion 360, 3D printed all components (frames, inserts, backings, stands, and an electronics case), and wrote all firmware from scratch. Two firmware versions exist: the original CircuitPython build for Raspberry Pi Pico W and a MicroPython port with OTA code upload that also runs on ESP32-C3.
+        </p>
+
+        <h2>Hardware</h2>
+        <table>
+          <tr><th>Component</th><th>Description</th></tr>
+          <tr><td>LEDs</td><td>498 WS2812B NeoPixels across 8 letters on GPIO 2</td></tr>
+          <tr><td>Microcontroller</td><td>Raspberry Pi Pico W (RP2040) or ESP32-C3 SuperMini</td></tr>
+          <tr><td>Audio</td><td>MAX4466 microphone on GP26/ADC0 (CircuitPython only)</td></tr>
+          <tr><td>Power</td><td>5V supply</td></tr>
+          <tr><td>Enclosure</td><td>3D printed frames, inserts, backings, stands, and electronics case</td></tr>
+        </table>
+
+        <h3>LED Distribution</h3>
+        <table>
+          <tr><th>B</th><th>A</th><th>R</th><th>R</th><th>A</th><th>C</th><th>K</th><th>S</th></tr>
+          <tr><td>74</td><td>58</td><td>67</td><td>67</td><td>58</td><td>53</td><td>57</td><td>64</td></tr>
+        </table>
+
+        <div style="display: flex; gap: 30px; align-items: flex-start; margin: 40px 0;">
+          <div style="flex: 0 0 60%;">
+            <h2>Animation Effects</h2>
+            <table>
+              <tr><th>#</th><th>Effect</th></tr>
+              <tr><td>1</td><td>Rainbow Sweep</td></tr>
+              <tr><td>2</td><td>Breathing Pulse</td></tr>
+              <tr><td>3</td><td>Letter Chase</td></tr>
+              <tr><td>4</td><td>Sparkle</td></tr>
+              <tr><td>5</td><td>Color Wave</td></tr>
+              <tr><td>6</td><td>Ping Pong</td></tr>
+              <tr><td>7</td><td>Fire</td></tr>
+              <tr><td>8</td><td>Matrix Rain</td></tr>
+              <tr><td>9</td><td>Solid Cycle</td></tr>
+              <tr><td>10</td><td>Comet</td></tr>
+              <tr><td>11</td><td>Raindrop Ripple</td></tr>
+              <tr><td>12</td><td>Heartbeat</td></tr>
+              <tr><td>13</td><td>Marquee</td></tr>
+              <tr><td>14</td><td>Sound Reactive / Matrix Rain 2</td></tr>
+            </table>
+          </div>
+          <div style="flex: 0 0 35%; align-self: center;">
+            <!-- PLACEHOLDER: Add demo video here -->
+            <!-- <iframe
+              width="100%"
+              style="aspect-ratio: 9/16; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;"
+              src="https://www.youtube.com/embed/PLACEHOLDER"
+              title="Barracks LED Sign Demo"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe> -->
+          </div>
+        </div>
+
+        <h2>WiFi Control API</h2>
+        <p>
+          The sign runs an HTTP server directly on the microcontroller, allowing any device on the local network to control it via simple REST endpoints:
+        </p>
+        <table>
+          <tr><th>Endpoint</th><th>Purpose</th></tr>
+          <tr><td><code>/effect/&lt;1-14&gt;</code></td><td>Change animation</td></tr>
+          <tr><td><code>/power/&lt;on|off&gt;</code></td><td>Power control</td></tr>
+          <tr><td><code>/speed/&lt;up|down|reset&gt;</code></td><td>Speed (12-800%)</td></tr>
+          <tr><td><code>/brightness/&lt;0-100&gt;</code></td><td>Brightness</td></tr>
+          <tr><td><code>/status</code></td><td>Query current state</td></tr>
+          <tr><td><code>/upload</code> (PUT)</td><td>OTA code upload (MicroPython only)</td></tr>
+        </table>
+
+        <h2>CircuitPython Firmware</h2>
+        <p>
+          The original single-file architecture runs on Pico W with <code>adafruit_httpserver</code>. On boot, it reads WiFi credentials from <code>settings.toml</code>, connects to WiFi, and pre-computes lookup tables for all effects (colorwheel, sine, fire gradient, wave, comet fade, heartbeat rhythm). The main loop polls the HTTP server for API requests, runs the active effect, and writes to the NeoPixels. State persists to NVM with rate-limited writes every 30 seconds. A watchdog timer auto-reboots on hang (16s timeout), and Effect 14 is sound-reactive using the MAX4466 microphone.
+        </p>
+
+        <h2>MicroPython Firmware</h2>
+        <p>
+          The MicroPython version splits into a bootloader (<code>main.py</code>) and application (<code>app.py</code>) to enable over-the-air code upload. It runs on both Pico W and ESP32-C3 SuperMini. Since MicroPython has no hardware brightness control, all color lookup tables are pre-scaled at brightness-change time to avoid per-pixel per-frame multiplication.
+        </p>
+
+        <h3>OTA Code Upload</h3>
+        <p>
+          New firmware can be deployed remotely without USB access using a simple curl command. The upload streams to a temp file in 512-byte chunks, backs up the current app, renames the temp file, and soft-resets the device.
+        </p>
+
+        <h3>Crash Recovery</h3>
+        <p>
+          Three safety layers prevent bricking: exec try/except catches syntax errors, a boot flag detects crashes during init and auto-restores the previous firmware, and a minimal recovery mode HTTP server allows pushing a fix if no working app exists.
+        </p>
+
+        <h2>3D Printed Components</h2>
+        <p>
+          Every physical component was designed in Fusion 360 and 3D printed: letter frames, LED strip inserts, backings, inter-letter stands, and an electronics case for the microcontroller. The inserts hold the WS2812B LED strips in position inside each letter frame, with the translucent frame material acting as a diffuser.
+        </p>
+
+        <!-- PLACEHOLDER: Add CAD/3D print images here -->
+        <!-- <div style="display: flex; justify-content: center; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 20px; margin-bottom: 20px;">
+          <img src="PLACEHOLDER_cad.png" alt="CAD Model" style="height: 300px; width: auto; background-color: white; padding: 10px; border-radius: 8px; box-shadow: rgba(42, 188, 237, 0.4) 5px 5px, rgba(42, 188, 237, 0.3) 10px 10px, rgba(42, 188, 237, 0.2) 15px 15px, rgba(42, 188, 237, 0.1) 20px 20px, rgba(42, 188, 237, 0.05) 25px 25px;">
+        </div> -->
+
+        <!-- Skills Links -->
+        <div class="skills">
+          <a href="https://github.com/hcodu" target="_blank" rel="noopener noreferrer" class="skill">
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="../index.html#contact" class="skill">
+            <i class="fas fa-envelope"></i>
+            <span>Contact Me</span>
+          </a>
+          <a href="../index.html#projects" class="skill">
+            <i class="fas fa-home"></i>
+            <span>Return Home</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <a href="../index.html#home">
+        <img src="../header/HCD_logo.png" alt="Harry Cohen-Dumani Logo" class="footer-logo" loading="lazy">
+      </a>
+      <div class="footer-links">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p>&copy; 2026 Harry Cohen-Dumani</p>
+      <div style="padding-bottom: 20px;"></div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../scroll_progress/scroll_progress.js"></script>
+</body>
+</html>
